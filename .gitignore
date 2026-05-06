@@ -5,3 +5,17 @@ __pycache__/
 output/
 .vscode/
 wandb/
+
+# Local Codex/session metadata
+.codex
+
+# Local experiment backups and generated artifacts
+我的实际实验/output/
+我的实际实验/MimicKit/
+*.log
+*.pt
+实验手册.md
+实验结果分析.md
+问题解决记录文档.md
+events.out.tfevents.*
+项目报告.md

@@ -1,4 +1,8 @@
 # MimicKit
+## 上游项目与致谢
+本项目基于https://github.com/xbpeng/MimicKit进行修改与扩展，感谢原团队的开源贡献。
+
+- 上游仓库：https://github.com/xbpeng/MimicKit
 
 <p align="center">
   <img src="images/teaser_humanoid.gif" width="32%" style="margin-right: 1px;">

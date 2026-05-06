@@ -829,7 +829,7 @@ def compute_reward(root_pos, root_rot, root_vel, root_ang_vel, joint_rot, dof_ve
         key_pos_err = torch.sum(key_pos_diff * key_pos_diff, dim=-1)
         key_pos_err = torch.sum(key_pos_err, dim=-1)
     else:
-        key_pos_err = torch.zeros([0], device=key_pos.device)
+        key_pos_err = torch.zeros_like(root_pos_err)
 
     pose_r = torch.exp(-pose_scale * pose_err)
     vel_r = torch.exp(-vel_scale * vel_err)

@@ -10,6 +10,7 @@ import util.arg_parser as arg_parser
 from util.logger import Logger
 import util.mp_util as mp_util
 import util.util as util
+import util.video as video
 
 import torch
 
@@ -48,8 +49,16 @@ def train(agent, max_samples, out_dir, save_int_models, logger_type):
                       save_int_models=save_int_models, logger_type=logger_type)
     return
 
-def test(agent, test_episodes):
+def test(agent, test_episodes, out_dir="", save_video=False):
     result = agent.test_model(num_episodes=test_episodes)
+
+    if (save_video):
+        diag_info = agent._env.record_diagnostics()
+        sim_recording = diag_info.get("sim_recording", None)
+        if (isinstance(sim_recording, video.Video) and sim_recording.get_num_frames() > 0):
+            out_video_file = os.path.join(out_dir, "test_video.mp4")
+            sim_recording.save(out_video_file)
+            Logger.print("Saved test video to: {}".format(out_video_file))
     
     Logger.print("Mean Return: {}".format(result["mean_return"]))
     Logger.print("Mean Episode Length: {}".format(result["mean_ep_len"]))
@@ -124,7 +133,8 @@ def run(rank, num_procs, device, master_port, args):
         
     elif (mode == "test"):
         test_episodes = args.parse_int("test_episodes", np.iinfo(np.int64).max)
-        test(agent=agent, test_episodes=test_episodes)
+        save_video = args.parse_bool("video", False)
+        test(agent=agent, test_episodes=test_episodes, out_dir=out_dir, save_video=save_video)
 
     else:
         assert(False), "Unsupported mode: {}".format(mode)
